@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+   A bright, technical, editorial system. Blue/violet/cyan are accents only —
+   the page itself is white and near-white, and weight comes from type,
+   spacing and hairline rules rather than colour.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f8fafc;
+  --color-canvas-mist: #f1f5f9;
+
+  /* Text */
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-ink-muted: #64748b;
+  --color-ink-faint: #94a3b8;
+
+  /* Hairlines */
+  --color-line: #e5e9f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Accents */
+  --color-accent: #2563eb;
+  --color-accent-deep: #1d4ed8;
+  --color-accent-soft: #eff4ff;
+  --color-violet: #7c3aed;
+  --color-violet-soft: #f4efff;
+  --color-cyan: #06b6d4;
+  --color-cyan-soft: #ecfbff;
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Fluid display sizes.
+     The ceiling is deliberately modest: the hero headline sits in a
+     seven-column well, and anything larger starts wrapping mid-phrase, which
+     is worse than being one step smaller. */
+  --text-display: clamp(1.9rem, 4.2vw, 3.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.032em;
+
+  --text-title: clamp(1.75rem, 3.4vw, 2.85rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.028em;
+
+  --text-heading: clamp(1.5rem, 2.4vw, 2.05rem);
+  --text-heading--line-height: 1.15;
+  --text-heading--letter-spacing: -0.022em;
+
+  --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* Radii */
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  /* Elevation — low-contrast and wide, never a hard drop shadow */
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04),
+    0 10px 30px -18px rgb(15 23 42 / 0.16);
+  --shadow-lift: 0 1px 2px rgb(15 23 42 / 0.05),
+    0 28px 56px -28px rgb(15 23 42 / 0.24);
+  --shadow-float: 0 2px 4px rgb(15 23 42 / 0.04),
+    0 44px 80px -36px rgb(15 23 42 / 0.3);
+
+  /* Motion — one easing family, three durations */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Anchored sections must clear the sticky navigation. */
+    scroll-padding-top: 6rem;
+    /* On <html>, not <body>: clipping on the body leaves the fixed header
+       sized to the clipped overflow width instead of the viewport, which
+       pushes the menu button off screen on narrow phones. */
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #dbe6ff;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Figures read as data, not prose. */
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 84rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Uppercase micro-label used above every section title. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Blue → violet, used sparingly on one or two words per section. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    var(--color-violet) 55%,
+    var(--color-cyan) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  /* Descenders get clipped without a little breathing room in the box. */
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+/* Hairline rule that fades out at both ends. */
+@utility rule-fade {
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-line-strong) 12%,
+    var(--color-line-strong) 88%,
+    transparent
+  );
+}
+
+/* Faint blueprint grid — the only background texture in the system. */
+@utility grid-field {
+  background-image: linear-gradient(
+      to right,
+      rgb(15 23 42 / 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+/* Masked reveal boxes clip descenders when line-height dips under 1.
+   Pad the clip region, then cancel the pad so leading is untouched. */
+@utility mask-line {
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+
+@utility surface-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+/* Non-WebGL neural core. */
+@keyframes nf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nf-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+/* Capability strip and the process connector. */
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   Content stays fully reachable; only the movement goes away.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
