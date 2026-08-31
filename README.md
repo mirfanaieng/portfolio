@@ -41,6 +41,7 @@ components/
 data/
   site.ts               identity, contact, navigation, education
   projects.ts           the six projects and their case study content
+  genai.ts              the two RAG systems in the Generative AI section
   experience.ts         roles, verbatim in substance from the CV
   ai-work.ts            ML lifecycle stages and the AI work cards
   skills.ts             skill groups, services, process
@@ -48,6 +49,7 @@ lib/
   motion.ts             durations, easings, shared variants
   hooks.ts              media queries, reduced motion, 3D capability probe
 public/images/work/     screenshots captured from the live deployments
+public/images/genai/    screenshots of the two RAG demos
 ```
 
 ## Content rules

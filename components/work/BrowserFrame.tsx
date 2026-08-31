@@ -45,7 +45,10 @@ export function BrowserFrame({
         </div>
         <div
           className={cn(
-            "mx-auto max-w-[70%] truncate rounded-md px-3 py-1 font-mono text-[0.625rem] tracking-[0.02em]",
+            // min-w-0 so the URL can actually truncate. Without it a flex item
+            // refuses to shrink below its own text, and a long host widens the
+            // whole card past its grid column on a phone.
+            "mx-auto min-w-0 max-w-[70%] truncate rounded-md px-3 py-1 font-mono text-[0.625rem] tracking-[0.02em]",
             tone === "light"
               ? "bg-white text-ink-faint ring-1 ring-line"
               : "bg-white/5 text-white/45 ring-1 ring-white/10",
